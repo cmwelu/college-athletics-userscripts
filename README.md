@@ -38,3 +38,6 @@ with the school and its athletics site.
 2. Bump `@version` in the template (Tampermonkey only updates when the version increases).
 3. Run `node build.js`, which regenerates `opponent-links.user.js` and `opponent-links.meta.js`.
 4. Commit and push.
+
+## License
+[MIT](LICENSE)

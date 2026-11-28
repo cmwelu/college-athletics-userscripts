@@ -3,6 +3,7 @@
 // @namespace    college-athletics-quick-search
 // @version      1.1.0
 // @author       cmwelu
+// @license      MIT
 // @homepageURL  https://github.com/cmwelu/college-athletics-userscripts
 // @supportURL   https://github.com/cmwelu/college-athletics-userscripts/issues
 // @updateURL    https://raw.githubusercontent.com/cmwelu/college-athletics-userscripts/main/opponent-links.meta.js
