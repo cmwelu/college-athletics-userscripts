@@ -20,7 +20,14 @@ this repository for new versions automatically.
   ("#15 Minnesota State-Mankato", "Dordt (Iowa)"). Rankings and state tags are ignored.
 - Links use the opponent's own sport page when it is known, and a site search of that
   school's athletics domain when it isn't. Search links have a **dashed** outline.
-- No network requests: the school list is built into the script.
+- The school list is built into the script. When it can't tell how an opponent's site
+  addresses its sport pages (often because the site blocks automated checks), the script
+  loads that opponent's athletics homepage once in the background, looks at its sport menu,
+  and upgrades the search buttons to direct links. Results are remembered for two weeks.
+
+> **First run:** Tampermonkey asks permission the first time the script contacts another
+> school's site. Choose **Always allow all domains** to avoid being asked for each school.
+> If you deny it, everything still works; those opponents just keep their search buttons.
 
 ### School data
 `data/schools.js` covers 1,315 programs: every NCAA Division I, II and III school and all

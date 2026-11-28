@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         College Athletics: Opponent Roster & Schedule Links
 // @namespace    college-athletics-quick-search
-// @version      1.1.0
-// @author       cmwelu
+// @version      1.2.0
+// @author       Cody Welu & Claude
 // @license      MIT
 // @homepageURL  https://github.com/cmwelu/college-athletics-userscripts
 // @supportURL   https://github.com/cmwelu/college-athletics-userscripts/issues
@@ -12,7 +12,10 @@
 // @match        *://*/sports/*
 // @match        *://*/schedule*
 // @run-at       document-idle
-// @grant        none
+// @grant        GM_xmlhttpRequest
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @connect      *
 // ==/UserScript==
 
 /* global SCHOOLS_DATA, SPORTS_DATA */
@@ -272,7 +275,7 @@
 ["D'Youville College","D'Youville","https://dyusaints.com/","sidearm","1:mens-basketball;2:womens-basketball;3:baseball;4:softball;7:mens-soccer;8:womens-soccer;9:womens-volleyball;10:mens-volleyball;12:mens-lacrosse;13:womens-lacrosse;15:womens-wrestling;19:womens-tennis;22:mtrack;23:womens-track-and-field;24:mens-cross-country;25:womens-cross-country;26:field-hockey;29:womens-rowing;35:womens-bowling;39:acrobatics-tumbling;40:flag-football;43:esports;51:sprint-football","Buffalo, NY"],
 ["Daemen College","Daemen","https://daemenwildcats.com/","sidearm","1:mens-basketball;2:womens-basketball;7:mens-soccer;8:womens-soccer;9:womens-volleyball;10:mens-volleyball;13:wlax;18:mens-tennis;19:womens-tennis;22:mens-track-and-field;23:womens-track-and-field;24:mens-cross-country;25:womens-cross-country;35:womens-bowling;40:wff;41:cheerleading","Amherst, NY"],
 ["Dakota State University","","https://dsuathletics.com/","sidearm","0:football;1:mens-basketball;2:womens-basketball;3:baseball;4:softball;8:womens-soccer;9:volleyball;22:mens-track-and-field;23:womens-track-and-field;24:mens-cross-country;25:womens-cross-country","SD"],
-["Dakota Wesleyan University","","https://www.dwuathletics.com/","unknown","","SD"],
+["Dakota Wesleyan University","","https://www.dwuathletics.com/","presto","","SD"],
 ["Dallas Baptist University","Dallas Baptist","https://dbupatriots.com/","sidearm","1:mens-basketball;3:baseball;5:mens-ice-hockey;7:mens-soccer;8:womens-soccer;9:womens-volleyball;12:mens-lacrosse;16:mens-golf;17:womens-golf;18:tblten;19:tblten;22:mtrack;23:womens-track-and-field;24:mens-cross-country;25:wcross;35:womens-bowling;36:bowling;41:cheerleading;43:esports;50:stunt;55:bass-fishing","Dallas, TX"],
 ["Dalton State College","Dalton State","https://dsroadrunners.com/","sidearm","1:mens-basketball;7:mens-soccer;8:womens-soccer;16:mens-golf;17:womens-golf;23:womens-track-and-field;25:womens-cross-country","GA"],
 ["Dartmouth College","Dartmouth","https://dartmouthsports.com","sidearm","","Hanover, NH"],
@@ -1468,6 +1471,56 @@
     return { url: googleSearch(`${oppLabel} ${label}`), exact: false };
   }
 
+  // ---------- live platform check ----------
+  // Many athletics sites block automated checks, so the built-in list can't always tell whether a site
+  // is Sidearm or PrestoSports. Your browser isn't blocked: load the opponent's homepage once, look at
+  // its sport menu, and remember the answer for two weeks.
+  const PROBE_TTL = 14 * 24 * 3600 * 1000;
+  // Presto codes vary for some sports; recognise them from the site's menu links.
+  const PRESTO_ALT = {
+    5: /^(mice|mhockey|mih|acha)$/, 6: /^(wice|whockey|wih|achaw)$/, 11: /^(wbvball|bvball|sand|wsand)$/,
+    22: /^mtrack(-out)?$/, 23: /^wtrack(-out)?$/, 26: /^(fh|fhockey)$/, 27: /^wgym$/, 29: /^(wcrew|wrow|crew)$/,
+    30: /^(mcrew|mrow)$/, 31: /^wwpolo$/, 32: /^mwpolo$/, 20: /^mswim(dive)?$/, 21: /^wswim(dive)?$/,
+  };
+  const probes = new Map();
+  function gmGet(key) { try { return GM_getValue(key, null); } catch { return null; } }
+  function gmSet(key, v) { try { GM_setValue(key, v); } catch { /* storage unavailable */ } }
+  function probe(origin) {
+    if (probes.has(origin)) return probes.get(origin);
+    const cached = gmGet("probe:" + origin);
+    if (cached && Date.now() - cached.t < PROBE_TTL) { const p = Promise.resolve(cached); probes.set(origin, p); return p; }
+    const p = new Promise((resolve) => {
+      if (typeof GM_xmlhttpRequest !== "function") return resolve(null);
+      GM_xmlhttpRequest({
+        method: "GET", url: origin + "/", timeout: 12000,
+        onload: (r) => {
+          const html = r.responseText || "";
+          const platform = /prestosports|presto-sports|\/landing\/index/i.test(html) ? "presto" : /sidearm/i.test(html) ? "sidearm" : "other";
+          const slugs = [...new Set([...html.matchAll(/\/sports\/([a-z0-9-]+)(?=[\/"'?#])/gi)].map((m) => m[1].toLowerCase()))].slice(0, 200);
+          const res = { t: Date.now(), platform, slugs, final: r.finalUrl ? originOf(r.finalUrl) : origin };
+          gmSet("probe:" + origin, res);
+          resolve(res);
+        },
+        onerror: () => resolve(null), ontimeout: () => resolve(null),
+      });
+    });
+    probes.set(origin, p);
+    return p;
+  }
+  // From a probe result, the sport's home path on that site (or null if the site doesn't list it).
+  function pathFromProbe(res, sportIdx) {
+    if (!res) return null;
+    const sport = SPORTS[sportIdx], has = (x) => res.slugs.includes(x);
+    if (res.platform === "presto") {
+      if (sport[2] && has(sport[2])) return `/sports/${sport[2]}/index`;
+      const rx = PRESTO_ALT[sportIdx];
+      const alt = rx && res.slugs.find((x) => rx.test(x));
+      return alt ? `/sports/${alt}/index` : null;
+    }
+    if (res.platform === "sidearm" && has(sport[1])) return `/sports/${sport[1]}`;
+    return null;
+  }
+
   // ---------- page decoration ----------
   function addStyles() {
     if (document.getElementById("cas-opp-style")) return;
@@ -1504,7 +1557,27 @@
         box.appendChild(l);
       }
       (a && a.parentElement === el ? a : el.lastChild || el).after(box);
+      upgrade(box, school, link, opp, sportIdx);
     }
+  }
+
+  // Replace dashed "search" buttons with direct links once the opponent's site has been checked.
+  function upgrade(box, school, link, opp, sportIdx) {
+    const searchLinks = [...box.querySelectorAll("a.cas-search")];
+    if (!searchLinks.length) return;
+    const base = school && school.origin && !/\.edu\/./.test(school.home) ? school.origin : link && /^https?:/i.test(link) ? originOf(link) : "";
+    if (!base) return;
+    probe(base).then((res) => {
+      const path = pathFromProbe(res, sportIdx);
+      if (!path) return;
+      const origin = res.final || base;
+      for (const l of searchLinks) {
+        const page = l.textContent === "Roster" ? "roster" : "schedule";
+        l.href = origin + pagePath(path, page);
+        l.classList.remove("cas-search");
+        l.title = `${school ? school.name : opp.raw} ${SPORTS[sportIdx][0]} ${page}`;
+      }
+    });
   }
 
   const sportIdx = detectSport();
