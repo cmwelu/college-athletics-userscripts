@@ -1,0 +1,48 @@
+{
+  "_readme": "Manual corrections applied on top of data/schools.js by build.js (they win over data/probed.json). Key: \"School name|Location\" exactly as in data/schools.js. Fields (all optional): home (athletics homepage), platform (sidearm|presto|wmt|unknown|custom), sports ({\"Women's Basketball\": \"/path/to/team\"}; /schedule and /roster are appended to that path).",
+  "Concordia University|NE": {
+    "source": "https://www.cune.edu/athletics (team menu), confirmed 2026-11",
+    "home": "https://www.cune.edu/athletics",
+    "platform": "custom",
+    "sports": {
+      "Baseball": "/athletics/teams/baseball",
+      "Men's Basketball": "/athletics/teams/basketball",
+      "Men's Cross Country": "/athletics/teams/cross-country",
+      "Women's Cross Country": "/athletics/teams/cross-country",
+      "Football": "/athletics/teams/football",
+      "Men's Golf": "/athletics/teams/golf",
+      "Powerlifting": "/athletics/teams/powerlifting",
+      "Men's Soccer": "/athletics/teams/soccer",
+      "Men's Tennis": "/athletics/teams/tennis",
+      "Men's Track & Field": "/athletics/teams/track-and-field",
+      "Women's Track & Field": "/athletics/teams/track-and-field",
+      "Wrestling": "/athletics/teams/wrestling",
+      "Women's Basketball": "/athletics/teams/womens-basketball",
+      "Women's Golf": "/athletics/teams/womens-golf",
+      "Women's Soccer": "/athletics/teams/womens-soccer",
+      "Softball": "/athletics/teams/softball",
+      "Women's Tennis": "/athletics/teams/womens-tennis",
+      "Women's Volleyball": "/athletics/teams/volleyball",
+      "Cheerleading": "/athletics/teams/cheerleading",
+      "Dance": "/athletics/teams/dance",
+      "Esports": "/athletics/teams/esports",
+      "Clay Target": "/athletics/teams/trap-skeet"
+    }
+  },
+  "College of the Ozarks|MO": {
+    "source": "https://bobcats.cofo.edu (team menu), confirmed 2026-11",
+    "home": "https://bobcats.cofo.edu/",
+    "platform": "custom",
+    "sports": {
+      "Baseball": "/Teams/Baseball",
+      "Men's Basketball": "/Teams/Basketball-M",
+      "Women's Basketball": "/Teams/Basketball-W",
+      "Cheerleading": "/Teams/Cheer",
+      "Men's Cross Country": "/Teams/Cross-Country",
+      "Women's Cross Country": "/Teams/Cross-Country",
+      "Men's Track & Field": "/Teams/Track",
+      "Women's Track & Field": "/Teams/Track",
+      "Women's Volleyball": "/Teams/Volleyball"
+    }
+  }
+}

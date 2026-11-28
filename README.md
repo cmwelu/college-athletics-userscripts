@@ -38,12 +38,41 @@ NAIA members (as of November 2026).
 - For about 860 schools, sport page links were read from the school's own site menu.
 
 Spot a wrong or missing school? [Open an issue](https://github.com/cmwelu/college-athletics-userscripts/issues)
-with the school and its athletics site.
+with the school and its athletics site, or use the Tampermonkey menu on any schedule page:
+**Report opponents without direct links** opens a pre-filled issue listing them.
+
+### Improving the data from your own computer
+Many athletics sites block cloud servers but not home connections, so running the probe
+locally fills in sport menus the published list couldn't read:
+
+```bash
+node tools/probe-sites.js        # ~450 schools without a confirmed sport menu; takes a few minutes
+node build.js                    # folds data/probed.json into the userscript
+```
+
+Options: `--school dordt` (just matching schools), `--all` (every school), `--force`
+(ignore the 30-day cache). Node 18+ is required; there are no dependencies.
+
+For a one-off fix, edit **`data/overrides.json`** (applied last, so it wins). Example for a
+site with its own page layout:
+
+```json
+"Concordia University|NE": {
+  "home": "https://www.cune.edu/athletics",
+  "platform": "custom",
+  "sports": { "Women's Basketball": "/athletics/teams/womens-basketball" }
+}
+```
+
+The key is `name|location` exactly as in `data/schools.js`. `platform` is `sidearm`,
+`presto`, `wmt`, `custom` or `unknown`, and each sport path gets `/schedule` or `/roster`
+added to it. Sport names must match the list at the bottom of `data/schools.js`.
 
 ### Making changes
-1. Edit `src/opponent-links.template.js` or `data/schools.js`.
+1. Edit `src/opponent-links.template.js`, `data/overrides.json`, or run the probe.
 2. Bump `@version` in the template (Tampermonkey only updates when the version increases).
-3. Run `node build.js`, which regenerates `opponent-links.user.js` and `opponent-links.meta.js`.
+3. Run `node build.js`, which regenerates `opponent-links.user.js` and `opponent-links.meta.js`
+   from the template, `data/schools.js`, `data/probed.json` and `data/overrides.json`.
 4. Commit and push.
 
 ## License

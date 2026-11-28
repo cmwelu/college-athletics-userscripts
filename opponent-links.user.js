@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         College Athletics: Opponent Roster & Schedule Links
 // @namespace    college-athletics-quick-search
-// @version      1.2.0
+// @version      1.3.0
 // @author       Cody Welu & Claude
 // @license      MIT
 // @homepageURL  https://github.com/cmwelu/college-athletics-userscripts
@@ -15,6 +15,7 @@
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @grant        GM_registerMenuCommand
 // @connect      *
 // ==/UserScript==
 
@@ -237,7 +238,7 @@
 ["College of William and Mary","William & Mary","https://tribeathletics.com/","sidearm","0:football;1:mens-basketball;2:womens-basketball;3:baseball;7:mens-soccer;8:womens-soccer;9:womens-volleyball;13:womens-lacrosse;16:mens-golf;17:womens-golf;18:mens-tennis;19:womens-tennis;20:swimming-and-diving;21:swimming-and-diving;22:track-and-field;23:track-and-field;24:cross-country;25:cross-country;26:field-hockey;27:womens-gymnastics;28:mens-gymnastics","Williamsburg, VA"],
 ["College of Wooster","Wooster","https://woosterathletics.com/","sidearm","0:football;1:mens-basketball;2:womens-basketball;3:baseball;4:softball;7:mens-soccer;8:womens-soccer;9:womens-volleyball;12:mens-lacrosse;13:womens-lacrosse;16:mens-golf;17:womens-golf;18:mens-tennis;19:womens-tennis;20:swimming-and-diving;21:swimming-and-diving;22:track-and-field;23:track-and-field;24:cross-country;25:cross-country;26:field-hockey","Wooster, OH"],
 ["College of the Holy Cross","Holy Cross","https://goholycross.com","sidearm","","Worcester, MA"],
-["College of the Ozarks","","https://bobcats.cofo.edu/","unknown","","MO"],
+["College of the Ozarks","","https://bobcats.cofo.edu/","custom","1:/Teams/Basketball-M;2:/Teams/Basketball-W;3:/Teams/Baseball;9:/Teams/Volleyball;22:/Teams/Track;23:/Teams/Track;24:/Teams/Cross-Country;25:/Teams/Cross-Country;41:/Teams/Cheer","MO"],
 ["Colorado Christian University","Colo. Christian","https://ccucougars.com/","sidearm","1:mens-basketball;2:womens-basketball;3:baseball;4:softball;7:mens-soccer;8:womens-soccer;9:womens-volleyball;16:mens-golf;17:womens-golf;22:mens-track-and-field;23:womens-track-and-field;24:mens-cross-country;25:womens-cross-country","Lakewood, CO"],
 ["Colorado College","Colorado Col.","https://cctigers.com/","sidearm","1:mens-basketball;2:womens-basketball;5:mens-ice-hockey;7:mens-soccer;8:womens-soccer;9:womens-volleyball;12:mens-lacrosse;13:womens-lacrosse;18:mens-tennis;19:womens-tennis;20:mens-swimming-and-diving;21:womens-swimming-and-diving;22:mens-track-and-field;23:womens-track-and-field;24:mens-cross-country;25:womens-cross-country","Colorado Springs, CO"],
 ["Colorado Mesa University","Colorado Mesa","https://cmumavericks.com/","sidearm","0:football;1:mens-basketball;2:womens-basketball;3:baseball;4:softball;7:mens-soccer;8:womens-soccer;9:womens-volleyball;11:womens-beach-volleyball;12:mens-lacrosse;13:womens-lacrosse;14:wrestling;15:womens-wrestling;16:mens-golf;17:womens-golf;18:mens-tennis;19:womens-tennis;20:mens-swimming-and-diving;21:womens-swimming-and-diving;22:mens-track-and-field;23:womens-track-and-field;24:mens-cross-country;25:womens-cross-country;38:nordic-skiing;41:cheerleading;44:womens-rugby;48:menstriathlon;53:cycling;54:rodeo","Grand Junction, CO"],
@@ -251,7 +252,7 @@
 ["Columbus State University","Columbus St.","https://csucougars.com/","sidearm","1:mens-basketball;2:womens-basketball;3:baseball;4:softball;8:womens-soccer;16:mens-golf;17:womens-golf;18:mens-tennis;19:womens-tennis;22:mens-track-and-field;23:womens-track-and-field;24:mens-cross-country;25:womens-cross-country;41:cheerleading","Columbus, GA"],
 ["Concord University","Concord","https://cumountainlions.com/","sidearm","0:football;1:mens-basketball;2:womens-basketball;3:baseball;4:softball;7:mens-soccer;8:womens-soccer;9:womens-volleyball;16:mens-golf;17:womens-golf;22:mens-track-and-field;23:womens-track-and-field;24:mens-cross-country;25:womens-cross-country;41:cheerleading","Athens, WV"],
 ["Concordia College-Moorhead","Concordia-M'head","https://gocobbers.com","unknown","","Moorhead, MN"],
-["Concordia University","","https://www.cune.edu/athletics","unknown","","NE"],
+["Concordia University","","https://www.cune.edu/athletics","custom","0:/athletics/teams/football;1:/athletics/teams/basketball;2:/athletics/teams/womens-basketball;3:/athletics/teams/baseball;4:/athletics/teams/softball;7:/athletics/teams/soccer;8:/athletics/teams/womens-soccer;9:/athletics/teams/volleyball;14:/athletics/teams/wrestling;16:/athletics/teams/golf;17:/athletics/teams/womens-golf;18:/athletics/teams/tennis;19:/athletics/teams/womens-tennis;22:/athletics/teams/track-and-field;23:/athletics/teams/track-and-field;24:/athletics/teams/cross-country;25:/athletics/teams/cross-country;41:/athletics/teams/cheerleading;42:/athletics/teams/dance;43:/athletics/teams/esports;56:/athletics/teams/powerlifting;57:/athletics/teams/trap-skeet","NE"],
 ["Concordia University Chicago","Concordia Chicago","https://www.cucougars.com/","sidearm","0:football;1:mens-basketball;2:womens-basketball;3:baseball;4:softball;7:mens-soccer;8:womens-soccer;9:womens-volleyball;10:mens-volleyball;18:mens-tennis;19:womens-tennis;22:mens-track-and-field;23:womens-track-and-field;24:mens-cross-country;25:womens-cross-country;41:cheer;42:dance;43:esports","River Forest, IL"],
 ["Concordia University Irvine","","https://cuigoldeneagles.com/","sidearm","1:mens-basketball;2:womens-basketball;3:baseball;4:softball;7:mens-soccer;8:womens-soccer;9:womens-volleyball;10:mens-volleyball;11:womens-beach-volleyball;12:mens-lacrosse;13:womens-lacrosse;19:womens-tennis;21:womens-swimming-and-diving;22:mens-track-and-field;23:womens-track-and-field;24:mens-cross-country;25:womens-cross-country;31:womens-water-polo;32:mens-water-polo;41:cheerleading","Irvine, CA"],
 ["Concordia University Texas","Concordia (TX)","https://athletics.concordia.edu/","sidearm","1:mens-basketball;2:womens-basketball;3:baseball;4:softball;7:mens-soccer;8:womens-soccer;9:womens-volleyball;11:beach-volleyball;16:golf;17:womens-golf;18:mens-tennis;19:womens-tennis;22:mens-track-and-field;23:womens-track-and-field;24:mens-cross-country;25:womens-cross-country;40:womens-flag-football;43:esports","Austin, TX"],
@@ -1392,7 +1393,10 @@
     const s = { name, short, home, platform, origin: originOf(home), host: hostOf(home), location: location || "", sports: null };
     if (sportsStr) {
       s.sports = new Map();
-      for (const part of sportsStr.split(";")) { const i = part.indexOf(":"); s.sports.set(+part.slice(0, i), "/sports/" + part.slice(i + 1)); }
+      for (const part of sportsStr.split(";")) {
+        const i = part.indexOf(":"), p = part.slice(i + 1);
+        s.sports.set(+part.slice(0, i), p.startsWith("/") ? p : "/sports/" + p); // absolute = custom site layout
+      }
     }
     if (s.host && !byHost.has(s.host)) byHost.set(s.host, s);
     const keys = new Set([norm(name), norm(short), norm(name).replace(STOP, " ").replace(/\s+/g, " ").trim(),
@@ -1546,6 +1550,8 @@
       const school = findSchool(opp, link);
       const box = document.createElement("span");
       box.className = LINK_CLASS;
+      box.dataset.opp = school ? school.name : opp.raw;
+      box.dataset.site = school && school.home ? school.home : link;
       for (const page of ["roster", "schedule"]) {
         const t = target(school, link, opp.raw, sportIdx, page);
         const l = document.createElement("a");
@@ -1580,8 +1586,23 @@
     });
   }
 
+  // Tampermonkey menu: open a pre-filled GitHub issue listing opponents that still only have search buttons.
+  const REPO = "https://github.com/cmwelu/college-athletics-userscripts";
+  function reportUnresolved() {
+    const rows = new Map();
+    for (const box of document.querySelectorAll("." + LINK_CLASS)) {
+      if (box.querySelector("a.cas-search")) rows.set(box.dataset.opp, box.dataset.site || "(no site link on schedule)");
+    }
+    if (!rows.size) { alert("Every opponent on this page already has direct roster/schedule links."); return; }
+    const body = `Opponents without direct links on ${pageUrl()} (${SPORTS[sportIdx][0]}):\n\n` +
+      [...rows].map(([n, site]) => `- ${n} — ${site}`).join("\n") +
+      `\n\nIf you know a team's roster/schedule address, add it here (e.g. https://example.com/sports/wbkb/2026-27/schedule).`;
+    window.open(`${REPO}/issues/new?title=${encodeURIComponent("Missing opponent links: " + rows.size + " school(s)")}&body=${encodeURIComponent(body)}`, "_blank");
+  }
+
   const sportIdx = detectSport();
   if (sportIdx === null) return;
+  try { GM_registerMenuCommand("Report opponents without direct links", reportUnresolved); } catch { /* menu API unavailable */ }
   addStyles();
   decorate(sportIdx);
   // schedules re-render when switching list/text views or seasons

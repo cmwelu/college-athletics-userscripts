@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         College Athletics: Opponent Roster & Schedule Links
 // @namespace    college-athletics-quick-search
-// @version      1.2.0
+// @version      1.3.0
 // @author       Cody Welu & Claude
 // @license      MIT
 // @homepageURL  https://github.com/cmwelu/college-athletics-userscripts
@@ -15,5 +15,6 @@
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @grant        GM_registerMenuCommand
 // @connect      *
 // ==/UserScript==

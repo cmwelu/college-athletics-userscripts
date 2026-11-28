@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         College Athletics: Opponent Roster & Schedule Links
 // @namespace    college-athletics-quick-search
-// @version      1.2.0
+// @version      1.3.0
 // @author       Cody Welu & Claude
 // @license      MIT
 // @homepageURL  https://github.com/cmwelu/college-athletics-userscripts
@@ -15,6 +15,7 @@
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @grant        GM_registerMenuCommand
 // @connect      *
 // ==/UserScript==
 
@@ -78,7 +79,10 @@
     const s = { name, short, home, platform, origin: originOf(home), host: hostOf(home), location: location || "", sports: null };
     if (sportsStr) {
       s.sports = new Map();
-      for (const part of sportsStr.split(";")) { const i = part.indexOf(":"); s.sports.set(+part.slice(0, i), "/sports/" + part.slice(i + 1)); }
+      for (const part of sportsStr.split(";")) {
+        const i = part.indexOf(":"), p = part.slice(i + 1);
+        s.sports.set(+part.slice(0, i), p.startsWith("/") ? p : "/sports/" + p); // absolute = custom site layout
+      }
     }
     if (s.host && !byHost.has(s.host)) byHost.set(s.host, s);
     const keys = new Set([norm(name), norm(short), norm(name).replace(STOP, " ").replace(/\s+/g, " ").trim(),
@@ -232,6 +236,8 @@
       const school = findSchool(opp, link);
       const box = document.createElement("span");
       box.className = LINK_CLASS;
+      box.dataset.opp = school ? school.name : opp.raw;
+      box.dataset.site = school && school.home ? school.home : link;
       for (const page of ["roster", "schedule"]) {
         const t = target(school, link, opp.raw, sportIdx, page);
         const l = document.createElement("a");
@@ -266,8 +272,23 @@
     });
   }
 
+  // Tampermonkey menu: open a pre-filled GitHub issue listing opponents that still only have search buttons.
+  const REPO = "https://github.com/cmwelu/college-athletics-userscripts";
+  function reportUnresolved() {
+    const rows = new Map();
+    for (const box of document.querySelectorAll("." + LINK_CLASS)) {
+      if (box.querySelector("a.cas-search")) rows.set(box.dataset.opp, box.dataset.site || "(no site link on schedule)");
+    }
+    if (!rows.size) { alert("Every opponent on this page already has direct roster/schedule links."); return; }
+    const body = `Opponents without direct links on ${pageUrl()} (${SPORTS[sportIdx][0]}):\n\n` +
+      [...rows].map(([n, site]) => `- ${n} — ${site}`).join("\n") +
+      `\n\nIf you know a team's roster/schedule address, add it here (e.g. https://example.com/sports/wbkb/2026-27/schedule).`;
+    window.open(`${REPO}/issues/new?title=${encodeURIComponent("Missing opponent links: " + rows.size + " school(s)")}&body=${encodeURIComponent(body)}`, "_blank");
+  }
+
   const sportIdx = detectSport();
   if (sportIdx === null) return;
+  try { GM_registerMenuCommand("Report opponents without direct links", reportUnresolved); } catch { /* menu API unavailable */ }
   addStyles();
   decorate(sportIdx);
   // schedules re-render when switching list/text views or seasons
