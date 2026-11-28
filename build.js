@@ -41,7 +41,8 @@ const schools = ctx.S.map((row) => {
     if (!fix) continue;
     stats[src]++;
     if (fix.home) r.home = fix.home;
-    if (fix.platform) r.plat = fix.platform;
+    // a probe that couldn't identify the platform shouldn't erase one we already know
+    if (fix.platform && !(src === "probed" && fix.platform === "unknown")) r.plat = fix.platform;
     if (fix.sports && Object.keys(fix.sports).length) r.sports = encodeSports(fix.sports);
   }
   return [name, short, r.home, r.plat, r.sports, loc];
