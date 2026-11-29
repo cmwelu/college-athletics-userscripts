@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>College Athletics Quick Search</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="steps">
+      <span id="step-school" class="step active">1 · School</span>
+      <span class="sep">›</span>
+      <span id="step-sport" class="step">2 · Sport <em>(optional)</em></span>
+    </div>
+    <a id="options-link" href="#" title="Settings &amp; custom schools">⚙</a>
+  </header>
+
+  <div class="search">
+    <div id="chip" class="chip hidden">
+      <span id="chip-name"></span>
+      <button id="chip-clear" title="Change school (Backspace)">×</button>
+    </div>
+    <input id="query" type="text" autocomplete="off" spellcheck="false"
+           placeholder="Search for a school…" aria-label="Search">
+  </div>
+
+  <div id="filters" class="filters" role="group" aria-label="Division filter"></div>
+
+  <ul id="results" role="listbox"></ul>
+
+  <footer id="hint"></footer>
+
+  <script src="data.js"></script>
+  <script src="data-sync.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

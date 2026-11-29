@@ -1,0 +1,189 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1b1f24;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --hover: #f3f4f6;
+  --accent: #1d4ed8;
+  --accent-bg: #e8eefc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1f24;
+    --fg: #e6e8eb;
+    --muted: #9aa1ab;
+    --border: #33373e;
+    --hover: #2a2e35;
+    --accent: #8ab4ff;
+    --accent-bg: #26324a;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 380px;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.step.active { color: var(--accent); font-weight: 600; }
+.step em { font-style: normal; opacity: .75; }
+.sep { margin: 0 6px; }
+#options-link { color: var(--muted); text-decoration: none; font-size: 15px; }
+#options-link:hover { color: var(--fg); }
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 12px;
+  padding: 0 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+}
+.search:focus-within { border-color: var(--accent); }
+#query {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 10px 0;
+  font: inherit;
+  font-size: 15px;
+  background: transparent;
+  color: var(--fg);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 8px;
+  border-radius: 6px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0 2px;
+}
+.hidden { display: none !important; }
+
+#results {
+  list-style: none;
+  margin: 0;
+  padding: 0 6px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+#results li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#results li.selected { background: var(--hover); }
+#results li .main { flex: 1; min-width: 0; }
+#results li .title { font-weight: 600; }
+#results li .sub {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#results li .tag {
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+#results li .sport-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 5px;
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 7px;
+  cursor: pointer;
+  visibility: hidden;
+}
+#results li.selected .sport-btn,
+#results li:hover .sport-btn { visibility: visible; }
+#results li .sport-btn:hover { border-color: var(--accent); color: var(--accent); }
+#results .section {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  padding: 6px 8px 2px;
+  cursor: default;
+}
+#results .empty {
+  color: var(--muted);
+  cursor: default;
+  display: block;
+}
+
+footer {
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+kbd {
+  font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 4px;
+  color: var(--fg);
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  margin: -2px 12px 6px;
+}
+.filters button {
+  font: inherit;
+  font-size: 11.5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+}
+.filters button:hover { color: var(--fg); }
+.filters button.on {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.page-btns { display: flex; gap: 4px; }
+#results li.selected .page-btns .sport-btn,
+#results li:hover .page-btns .sport-btn { visibility: visible; }

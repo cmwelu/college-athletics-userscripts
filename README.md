@@ -68,18 +68,27 @@ The key is `name|location` exactly as in `data/schools.js`. `platform` is `sidea
 `presto`, `wmt`, `custom` or `unknown`, and each sport path gets `/schedule` or `/roster`
 added to it. Sport names must match the list at the bottom of `data/schools.js`.
 
-### Chrome extension
-`data/extension-data.json` is the same merged school list (all columns) for the companion
-College Athletics Quick Search Chrome extension, which checks this file for updates every
-12 hours. `build.js` regenerates it; its `version` is a content hash, so it only changes
-when the data does.
+## Chrome extension: College Athletics Quick Search
+`extension/` is a Chrome extension. Click its icon (or press Alt+Shift+A), type a school, and
+press Enter for its athletics site. Press Tab to pick a sport, and use Shift+Enter or Alt+Enter
+(or type "roster" / "schedule") to open the team's schedule or roster.
+
+- It uses the same school data as the userscript. `build.js` writes it to
+  `data/extension-data.json`, which the extension downloads every 12 hours (when the popup
+  opens), and to `extension/data.js`, the built-in fallback.
+- Load it locally via `chrome://extensions` → Developer mode → **Load unpacked** → `extension/`.
+- Chrome Web Store: `tools/package-extension.sh` builds the upload zip in `dist/`. Listing text,
+  privacy answers and images are in [`store/`](store/LISTING.md).
 
 ### Making changes
-1. Edit `src/opponent-links.template.js`, `data/overrides.json`, or run the probe.
+1. Edit `src/opponent-links.template.js`, `extension/`, `data/overrides.json`, or run the probe.
 2. Bump `@version` in the template (Tampermonkey only updates when the version increases).
 3. Run `node build.js`, which regenerates `opponent-links.user.js` and `opponent-links.meta.js`
    from the template, `data/schools.js`, `data/probed.json` and `data/overrides.json`.
 4. Commit and push.
+
+## Privacy
+Neither tool collects personal information. See [PRIVACY.md](PRIVACY.md).
 
 ## License
 [MIT](LICENSE)

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>College Athletics Quick Search – Settings</title>
+  <style>
+    :root { --bg:#fff; --fg:#1b1f24; --muted:#6b7280; --border:#e5e7eb; --accent:#1d4ed8; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#1c1f24; --fg:#e6e8eb; --muted:#9aa1ab; --border:#33373e; --accent:#8ab4ff; }
+    }
+    body { font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg);
+           max-width:720px; margin:32px auto; padding:0 16px; }
+    h1 { font-size:20px; } h2 { font-size:16px; margin-top:28px; }
+    p.note { color:var(--muted); font-size:13px; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:2px; }
+    input[type=text] { width:100%; box-sizing:border-box; padding:7px 9px; border:1px solid var(--border);
+           border-radius:6px; font:inherit; background:transparent; color:var(--fg); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    button { font:inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--accent);
+             background:var(--accent); color:var(--bg); cursor:pointer; }
+    button.link { background:none; border:0; color:var(--accent); padding:0; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+    th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:500; }
+    #status, #check-status { color:var(--accent); margin-left:10px; }
+  </style>
+</head>
+<body>
+  <h1>College Athletics Quick Search</h1>
+
+  <h2>School list</h2>
+  <p id="data-info" class="note">Loading…</p>
+  <p><button id="check-now" type="button">Check for updates now</button><span id="check-status"></span></p>
+  <p class="note">The extension checks the
+    <a href="https://github.com/cmwelu/college-athletics-userscripts" target="_blank" rel="noopener">GitHub repo</a>
+    for a newer school list every 12 hours (when you open the popup) and uses the built-in list if GitHub can't be reached.</p>
+
+  <h2>Opening links</h2>
+  <label style="font-size:14px;color:var(--fg)"><input type="radio" name="openIn" value="new"> Open in a new tab</label>
+  <label style="font-size:14px;color:var(--fg)"><input type="radio" name="openIn" value="current"> Open in the current tab</label>
+  <p class="note">Tip: hold Ctrl (⌘ on Mac) while pressing Enter or clicking to open in a background tab and keep the popup open.</p>
+
+  <h2>Add or override a school</h2>
+  <p class="note">Add a school that isn't built in, or fix one whose website has changed. A custom entry with the same domain as a built-in school replaces it.</p>
+  <form id="add">
+    <div class="grid">
+      <div><label>School name *</label><input type="text" id="name" required placeholder="e.g. Montana"></div>
+      <div><label>Athletics website domain *</label><input type="text" id="domain" required placeholder="e.g. gogriz.com"></div>
+      <div><label>Mascot / nickname</label><input type="text" id="mascot" placeholder="e.g. Grizzlies"></div>
+      <div><label>Other search terms</label><input type="text" id="aliases" placeholder="e.g. griz um"></div>
+      <div style="grid-column:1/-1"><label>Sport page path ({sport} is replaced with e.g. womens-basketball)</label>
+        <input type="text" id="sportPath" placeholder="/sports/{sport}"></div>
+    </div>
+    <p><button type="submit">Save school</button><span id="status"></span></p>
+  </form>
+
+  <table>
+    <thead><tr><th>Name</th><th>Domain</th><th>Sport path</th><th></th></tr></thead>
+    <tbody id="custom-list"></tbody>
+  </table>
+
+  <script src="data.js"></script>
+  <script src="data-sync.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
