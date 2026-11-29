@@ -68,6 +68,12 @@ The key is `name|location` exactly as in `data/schools.js`. `platform` is `sidea
 `presto`, `wmt`, `custom` or `unknown`, and each sport path gets `/schedule` or `/roster`
 added to it. Sport names must match the list at the bottom of `data/schools.js`.
 
+### Chrome extension
+`data/extension-data.json` is the same merged school list (all columns) for the companion
+College Athletics Quick Search Chrome extension, which checks this file for updates every
+12 hours. `build.js` regenerates it; its `version` is a content hash, so it only changes
+when the data does.
+
 ### Making changes
 1. Edit `src/opponent-links.template.js`, `data/overrides.json`, or run the probe.
 2. Bump `@version` in the template (Tampermonkey only updates when the version increases).
