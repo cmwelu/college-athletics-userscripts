@@ -1,5 +1,11 @@
 # College Athletics Userscripts
 
+Two tools for getting around college athletics websites:
+- **[Opponent Roster & Schedule Links](#opponent-roster--schedule-links)**: a Tampermonkey
+  userscript that adds roster and schedule links next to every opponent on a schedule page.
+- **[College Athletics Quick Search](https://chromewebstore.google.com/detail/amaboeigjpgolhjfohcmppapinepinnh)**: a Chrome extension
+  for jumping to any school's athletics site, team page, schedule or roster.
+
 ## Opponent Roster & Schedule Links
 
 A [Tampermonkey](https://www.tampermonkey.net/) userscript for college athletics schedule
@@ -69,14 +75,17 @@ The key is `name|location` exactly as in `data/schools.js`. `platform` is `sidea
 added to it. Sport names must match the list at the bottom of `data/schools.js`.
 
 ## Chrome extension: College Athletics Quick Search
-`extension/` is a Chrome extension. Click its icon (or press Alt+Shift+A), type a school, and
+**[➜ Install from the Chrome Web Store](https://chromewebstore.google.com/detail/amaboeigjpgolhjfohcmppapinepinnh)**
+(installs sync to your other Chrome browsers and update automatically).
+
+`extension/` is the extension's source. Click its icon (or press Alt+Shift+A), type a school, and
 press Enter for its athletics site. Press Tab to pick a sport, and use Shift+Enter or Alt+Enter
 (or type "roster" / "schedule") to open the team's schedule or roster.
 
 - It uses the same school data as the userscript. `build.js` writes it to
   `data/extension-data.json`, which the extension downloads every 12 hours (when the popup
   opens), and to `extension/data.js`, the built-in fallback.
-- Load it locally via `chrome://extensions` → Developer mode → **Load unpacked** → `extension/`.
+- To try local changes, load it via `chrome://extensions` → Developer mode → **Load unpacked** → `extension/`.
 - Chrome Web Store: `tools/package-extension.sh` builds the upload zip in `dist/`. Listing text,
   privacy answers and images are in [`store/`](store/LISTING.md).
 
